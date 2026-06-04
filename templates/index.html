@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CubeSat Flights</title>
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+        crossorigin=""
+    >
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="app-shell">
+        <section class="hero">
+            <p class="eyebrow">CubeSat Flight Monitor</p>
+            <h1>Rutas activas sobre el mapa</h1>
+            <p class="hero-copy">
+                Todas las trayectorias se dibujan sobre un mismo mapa. Al seleccionar
+                una ruta, el panel muestra la informacion detallada de ese vuelo.
+            </p>
+            <div class="hero-stats">
+                <article class="stat-card">
+                    <span class="stat-label">Vuelos visibles</span>
+                    <strong class="stat-value">{{ flights|length }}</strong>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-label">Zona principal</span>
+                    <strong class="stat-value">Buenos Aires</strong>
+                </article>
+            </div>
+        </section>
+
+        <section class="workspace">
+            <div class="map-panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="panel-kicker">Mapa</p>
+                        <h2>Vista general de rutas</h2>
+                    </div>
+                    <p class="panel-note">Selecciona una ruta en el mapa o en la lista.</p>
+                </div>
+                <div id="map" aria-label="Mapa con rutas de vuelos"></div>
+            </div>
+
+            <aside class="info-panel">
+                <section class="detail-card">
+                    <p class="panel-kicker">Vuelo seleccionado</p>
+                    <h2 id="flight-title">Ningun vuelo seleccionado</h2>
+                    <p id="flight-summary" class="muted">
+                        Toca una ruta para ver origen, destino y ultima posicion.
+                    </p>
+
+                    <dl class="detail-grid">
+                        <div>
+                            <dt>Origen</dt>
+                            <dd id="detail-origin">-</dd>
+                        </div>
+                        <div>
+                            <dt>Destino</dt>
+                            <dd id="detail-destination">-</dd>
+                        </div>
+                        <div>
+                            <dt>Ultima posicion</dt>
+                            <dd id="detail-position">-</dd>
+                        </div>
+                        <div>
+                            <dt>Ultimo registro</dt>
+                            <dd id="detail-timestamp">-</dd>
+                        </div>
+                    </dl>
+                </section>
+
+                <section class="detail-card">
+                    <div class="list-header">
+                        <div>
+                            <p class="panel-kicker">Vuelos en mapa</p>
+                            <h2>Seleccion rapida</h2>
+                        </div>
+                    </div>
+                    <div id="flight-list" class="flight-list" aria-label="Lista de vuelos"></div>
+                </section>
+            </aside>
+        </section>
+    </main>
+
+    <!-- Python deja los vuelos serializados como JSON para que main.js los pueda leer. -->
+    <script id="flights-data" type="application/json">{{ flights|tojson }}</script>
+    <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin=""
+    ></script>
+    <script src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+</html>

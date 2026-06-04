@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagina no encontrada</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="app-shell">
+        <section class="hero">
+            <p class="eyebrow">Error 404</p>
+            <h1>Pagina no encontrada</h1>
+            <p class="hero-copy">
+                La ruta que intentaste abrir no existe. Volve al panel principal
+                para ver las trayectorias disponibles.
+            </p>
+            <p class="hero-copy">
+                <a href="{{ url_for('home') }}">Volver al inicio</a>
+            </p>
+        </section>
+    </main>
+</body>
+</html>
