@@ -1,0 +1,6 @@
+services:
+    cubesat-gui:
+        build: .
+        image: cubesat-gui
+        ports:
+        - "5001:5001"
